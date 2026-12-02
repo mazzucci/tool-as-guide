@@ -177,7 +177,7 @@ graph TB
         T -->|returns| A
     end
     
-    subgraph "Tool-as-Guide (Novel)"
+    subgraph "Tool-as-Guide"
         L2[LLM/Agent<br/>Active Driver] -->|queries| G[Guide Tool<br/>Workflow Engine]
         G -->|returns instructions| L2
         L2 -->|executes & reports| G
@@ -202,9 +202,6 @@ Chat interface demo with Claude Desktop or Cursor. Perfect for understanding the
 
 ### 🏥 [Medical Triage Example](examples/02-medical-triage/)
 Autonomous agent demo with Jupyter and local LLM. Shows the pattern for critical systems.
-
-### 🔧 cursor-extend (Coming Soon)
-> **⚠️ PREVIEW**: A tool that implements this pattern to help Cursor IDE generate workflow guides. Stay tuned!
 
 Each example includes complete setup instructions and usage guide.
 
@@ -266,7 +263,7 @@ Beyond reliability, this pattern also improves performance and reduces costs:
 - **Smaller context windows**: Guide provides only the current instruction, not the entire workflow tree
 - **Progressive disclosure**: Agent loads only what it needs at each step
 - **Faster execution**: Deterministic protocol logic runs in the guide (not LLM inference)
-- **Lower token costs**: Similar to Anthropic's [code execution research](https://www.anthropic.com/engineering/code-execution-with-mcp), processing logic outside the model reduces token consumption by 90%+
+- **Lower token costs**: the model reads only the current step, not the whole workflow, an idea related to Anthropic's [code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
 
 The guide acts as an efficient coordinator—the LLM only sees "what to do next," not "all possible paths."
 
